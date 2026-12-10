@@ -29,7 +29,7 @@ export function useAlerts() {
     if (profile?.role !== 'coach' || isDemoMode) return
 
     const channel = supabase
-      .channel('alerts-realtime')
+      .channel(`alerts-realtime-${Date.now()}`)
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'alerts' },

@@ -127,6 +127,7 @@ export function DailyCheckWizard({ onSubmit, isPending, existingData }: Props) {
           onNext={data => dispatch({ type: 'SET_SUBJECTIVE', payload: data })}
           showFatigueBefore={settings.show_fatigue_before}
           showFatigueAfter={settings.show_fatigue_after}
+          showSleep={settings.show_sleep}
         />
       )}
 

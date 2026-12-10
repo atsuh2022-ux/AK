@@ -10,9 +10,10 @@ interface Props {
   onNext: (data: SubjectiveFormValues) => void
   showFatigueBefore?: boolean
   showFatigueAfter?: boolean
+  showSleep?: boolean
 }
 
-export function SubjectiveForm({ defaultValues, onNext, showFatigueBefore = true, showFatigueAfter = true }: Props) {
+export function SubjectiveForm({ defaultValues, onNext, showFatigueBefore = true, showFatigueAfter = true, showSleep = true }: Props) {
   const { control, register, handleSubmit, formState: { errors } } = useForm<SubjectiveFormValues>({
     resolver: zodResolver(subjectiveSchema),
     defaultValues: {
@@ -87,32 +88,36 @@ export function SubjectiveForm({ defaultValues, onNext, showFatigueBefore = true
         </div>
       )}
 
-      <Controller
-        name="sleep_quality"
-        control={control}
-        render={({ field }) => (
-          <Slider
-            label="睡眠の質"
-            value={field.value}
-            onChange={field.onChange}
-            leftLabel="よく眠れた"
-            rightLabel="眠れなかった"
-            error={errors.sleep_quality?.message}
+      {showSleep && (
+        <>
+          <Controller
+            name="sleep_quality"
+            control={control}
+            render={({ field }) => (
+              <Slider
+                label="睡眠の質"
+                value={field.value}
+                onChange={field.onChange}
+                leftLabel="よく眠れた"
+                rightLabel="眠れなかった"
+                error={errors.sleep_quality?.message}
+              />
+            )}
           />
-        )}
-      />
 
-      <Input
-        label="睡眠時間 (時間)"
-        type="number"
-        step="0.5"
-        min="0"
-        max="24"
-        required
-        hint="例: 7.5"
-        error={errors.sleep_hours?.message}
-        {...register('sleep_hours', { valueAsNumber: true })}
-      />
+          <Input
+            label="睡眠時間 (時間)"
+            type="number"
+            step="0.5"
+            min="0"
+            max="24"
+            required
+            hint="例: 7.5"
+            error={errors.sleep_hours?.message}
+            {...register('sleep_hours', { valueAsNumber: true })}
+          />
+        </>
+      )}
 
       <div className="flex justify-end">
         <Button type="submit">次へ →</Button>

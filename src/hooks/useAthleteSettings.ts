@@ -18,6 +18,7 @@ export interface AthleteSettings {
   show_carb_intake: boolean
   show_carb_snack: boolean
   show_protein_source: boolean
+  show_sleep: boolean
 }
 
 const DEFAULT_SETTINGS: Omit<AthleteSettings, 'athlete_id'> = {
@@ -34,6 +35,7 @@ const DEFAULT_SETTINGS: Omit<AthleteSettings, 'athlete_id'> = {
   show_carb_intake: true,
   show_carb_snack: true,
   show_protein_source: true,
+  show_sleep: true,
 }
 
 export function useAthleteSettings(athleteId: string) {

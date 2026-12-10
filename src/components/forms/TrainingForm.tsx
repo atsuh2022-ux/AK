@@ -9,7 +9,7 @@ interface Props {
   onBack: () => void
 }
 
-type SectionKey = 'sprint' | 'start' | 'weight'
+type SectionKey = 'practice' | 'weight'
 
 interface SectionData {
   duration_min: number
@@ -21,39 +21,28 @@ interface SectionData {
 }
 
 const SECTION_LABELS: Record<SectionKey, string> = {
-  sprint: '⚡ 短距離ダッシュ',
-  start: '🚀 スタート練習',
+  practice: '🏃 実践トレーニング',
   weight: '🏋️ ウエイトトレーニング',
 }
 
 export function TrainingForm({ defaultValues, onNext, onBack }: Props) {
   const isRestDefault = defaultValues?.some(v => v.training_type === 'rest') ?? false
-  const sprintDefault = defaultValues?.find(v => v.training_type === 'sprint')
-  const startDefault = defaultValues?.find(v => v.training_type === 'start')
+  const practiceDefault = defaultValues?.find(v => v.training_type === 'practice')
   const weightDefault = defaultValues?.find(v => v.training_type === 'weight')
 
   const [isRest, setIsRest] = useState(isRestDefault)
   const [enabled, setEnabled] = useState<Record<SectionKey, boolean>>({
-    sprint: !!sprintDefault || (!isRestDefault && !startDefault && !weightDefault),
-    start: !!startDefault,
+    practice: !!practiceDefault || (!isRestDefault && !weightDefault),
     weight: !!weightDefault,
   })
   const [sections, setSections] = useState<Record<SectionKey, SectionData>>({
-    sprint: {
-      duration_min: sprintDefault?.duration_min ?? 60,
-      rpe: sprintDefault?.rpe ?? 5,
-      explosive_power: sprintDefault?.explosive_power ?? 3,
-      endurance: sprintDefault?.endurance ?? 3,
-      exercise_fatigue: sprintDefault?.exercise_fatigue ?? 3,
-      notes: sprintDefault?.notes ?? '',
-    },
-    start: {
-      duration_min: startDefault?.duration_min ?? 30,
-      rpe: startDefault?.rpe ?? 5,
-      explosive_power: startDefault?.explosive_power ?? 3,
-      endurance: startDefault?.endurance ?? 3,
-      exercise_fatigue: startDefault?.exercise_fatigue ?? 3,
-      notes: startDefault?.notes ?? '',
+    practice: {
+      duration_min: practiceDefault?.duration_min ?? 90,
+      rpe: practiceDefault?.rpe ?? 5,
+      explosive_power: practiceDefault?.explosive_power ?? 3,
+      endurance: practiceDefault?.endurance ?? 3,
+      exercise_fatigue: practiceDefault?.exercise_fatigue ?? 3,
+      notes: practiceDefault?.notes ?? '',
     },
     weight: {
       duration_min: weightDefault?.duration_min ?? 60,
@@ -86,7 +75,7 @@ export function TrainingForm({ defaultValues, onNext, onBack }: Props) {
       onNext([{ training_type: 'rest', duration_min: 0, rpe: 1, explosive_power: 1, endurance: 1, exercise_fatigue: 1 }])
       return
     }
-    const keys: SectionKey[] = ['sprint', 'start', 'weight']
+    const keys: SectionKey[] = ['practice', 'weight']
     if (!keys.some(k => enabled[k])) {
       setError('少なくとも1つ選択してください')
       return
@@ -123,7 +112,7 @@ export function TrainingForm({ defaultValues, onNext, onBack }: Props) {
         🛌 休養日
       </button>
 
-      {(['sprint', 'start', 'weight'] as SectionKey[]).map(key => (
+      {(['practice', 'weight'] as SectionKey[]).map(key => (
         <div key={key} className={`rounded-xl border-2 overflow-hidden transition-colors ${enabled[key] && !isRest ? 'border-blue-500' : 'border-gray-200'}`}>
           <button
             type="button"

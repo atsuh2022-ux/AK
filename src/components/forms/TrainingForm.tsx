@@ -152,7 +152,7 @@ export function TrainingForm({ defaultValues, onNext, onBack }: Props) {
               />
 
               <Slider
-                label="瞬発力・爆発力"
+                label="爆発力"
                 value={sections[key].explosive_power}
                 onChange={v => updateSection(key, 'explosive_power', v)}
                 leftLabel="低い"
@@ -160,15 +160,15 @@ export function TrainingForm({ defaultValues, onNext, onBack }: Props) {
               />
 
               <Slider
-                label={key === 'weight' ? 'トレーニング質' : 'ストライド感・スピード感'}
+                label="持久力"
                 value={sections[key].endurance}
                 onChange={v => updateSection(key, 'endurance', v)}
-                leftLabel="悪い"
-                rightLabel="良い"
+                leftLabel="低い"
+                rightLabel="高い"
               />
 
               <Slider
-                label="運動中の疲労感"
+                label="運動後疲労"
                 value={sections[key].exercise_fatigue}
                 onChange={v => updateSection(key, 'exercise_fatigue', v)}
                 leftLabel="なし"

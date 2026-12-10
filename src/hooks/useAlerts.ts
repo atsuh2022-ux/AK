@@ -1,5 +1,4 @@
 import { useQuery, useMutation } from '@tanstack/react-query'
-import { useEffect } from 'react'
 import { supabase } from '@/lib/supabase'
 import { queryClient } from '@/lib/queryClient'
 import { useAuth } from '@/hooks/useAuth'
@@ -25,24 +24,6 @@ export function useAlerts() {
     enabled: profile?.role === 'coach',
   })
 
-  useEffect(() => {
-    if (profile?.role !== 'coach' || isDemoMode) return
-
-    const channel = supabase
-      .channel(`alerts-realtime-${Date.now()}`)
-      .on(
-        'postgres_changes',
-        { event: '*', schema: 'public', table: 'alerts' },
-        () => {
-          void queryClient.invalidateQueries({ queryKey: ['alerts'] })
-        }
-      )
-      .subscribe()
-
-    return () => {
-      void supabase.removeChannel(channel)
-    }
-  }, [profile?.role, isDemoMode])
 
   const acknowledgeMutation = useMutation({
     mutationFn: async (alertId: string) => {

@@ -6,6 +6,7 @@ import { AuthProvider } from '@/contexts/AuthContext'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { ProtectedRoute } from '@/components/layout/ProtectedRoute'
 import { LoginPage } from '@/pages/LoginPage'
+import { LogoutPage } from '@/pages/LogoutPage'
 import { DailyCheckPage } from '@/pages/athlete/DailyCheckPage'
 import { MyDashboardPage } from '@/pages/athlete/MyDashboardPage'
 import { CoachDashboardPage } from '@/pages/coach/CoachDashboardPage'
@@ -18,6 +19,7 @@ export default function App() {
         <BrowserRouter>
           <Routes>
             <Route path="/login" element={<LoginPage />} />
+            <Route path="/logout" element={<LogoutPage />} />
             <Route element={<ProtectedRoute />}>
               <Route element={<AppLayout />}>
                 <Route path="/check" element={<DailyCheckPage />} />

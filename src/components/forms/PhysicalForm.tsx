@@ -11,9 +11,10 @@ interface Props {
   showWeight?: boolean
   showBodyFat?: boolean
   showHeartRate?: boolean
+  showGarmin?: boolean
 }
 
-export function PhysicalForm({ defaultValues, onNext, onBack, showWeight = true, showBodyFat = true, showHeartRate = true }: Props) {
+export function PhysicalForm({ defaultValues, onNext, onBack, showWeight = true, showBodyFat = true, showHeartRate = true, showGarmin = false }: Props) {
   const { register, handleSubmit, formState: { errors } } = useForm<PhysicalFormValues>({
     resolver: zodResolver(physicalSchema),
     defaultValues,
@@ -65,6 +66,44 @@ export function PhysicalForm({ defaultValues, onNext, onBack, showWeight = true,
           error={errors.resting_heart_rate?.message}
           {...register('resting_heart_rate')}
         />
+      )}
+
+      {showGarmin && (
+        <>
+          <div className="border-t pt-4">
+            <p className="text-sm font-semibold text-gray-700 mb-4">Garminデータ（任意）</p>
+          </div>
+          <Input
+            label="睡眠スコア"
+            type="number"
+            min="0"
+            max="100"
+            placeholder="例: 76"
+            hint="Garminアプリの睡眠スコア（0〜100）"
+            error={errors.sleep_score?.message}
+            {...register('sleep_score')}
+          />
+          <Input
+            label="HRV (ms)"
+            type="number"
+            min="0"
+            max="300"
+            placeholder="例: 52"
+            hint="心拍変動（Garminアプリで確認）"
+            error={errors.hrv?.message}
+            {...register('hrv')}
+          />
+          <Input
+            label="Body Battery"
+            type="number"
+            min="0"
+            max="100"
+            placeholder="例: 84"
+            hint="起床時のBody Battery（0〜100）"
+            error={errors.body_battery?.message}
+            {...register('body_battery')}
+          />
+        </>
       )}
 
       <div className="flex justify-between">

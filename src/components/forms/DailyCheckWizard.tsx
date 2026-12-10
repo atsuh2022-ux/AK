@@ -138,6 +138,7 @@ export function DailyCheckWizard({ onSubmit, isPending, existingData }: Props) {
           showWeight={settings.show_weight}
           showBodyFat={settings.show_body_fat}
           showHeartRate={settings.show_heart_rate}
+          showGarmin={profile?.show_garmin ?? false}
         />
       )}
 

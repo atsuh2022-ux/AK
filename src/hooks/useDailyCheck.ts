@@ -63,6 +63,9 @@ export function useDailyCheck(athleteId: string, date: string) {
         weight_kg: parseNum(formData.physical.weight_kg),
         resting_heart_rate: parseNum(formData.physical.resting_heart_rate),
         body_fat_pct: parseNum(formData.physical.body_fat_pct),
+        sleep_score: parseNum(formData.physical.sleep_score),
+        hrv: parseNum(formData.physical.hrv),
+        body_battery: parseNum(formData.physical.body_battery),
       }
       const mealData = {
         athlete_id: athleteId, log_date: date,

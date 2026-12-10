@@ -7,6 +7,7 @@ export interface Profile {
   created_at: string
   show_hoshoku: boolean
   show_meal_compliance: boolean
+  show_garmin: boolean
 }
 
 export interface SubjectiveCheck {
@@ -28,6 +29,9 @@ export interface PhysicalCheck {
   weight_kg: number | null
   resting_heart_rate: number | null
   body_fat_pct: number | null
+  sleep_score: number | null
+  hrv: number | null
+  body_battery: number | null
   created_at: string
 }
 
@@ -123,6 +127,9 @@ export interface DailyCheckFormData {
     weight_kg?: string
     resting_heart_rate?: string
     body_fat_pct?: string
+    sleep_score?: string
+    hrv?: string
+    body_battery?: string
   }
   training: TrainingEntry[]
   meal: {

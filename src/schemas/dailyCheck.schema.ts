@@ -12,6 +12,9 @@ export const physicalSchema = z.object({
   weight_kg: z.string().optional(),
   resting_heart_rate: z.string().optional(),
   body_fat_pct: z.string().optional(),
+  sleep_score: z.string().optional(),
+  hrv: z.string().optional(),
+  body_battery: z.string().optional(),
 })
 
 export const trainingSchema = z.object({

@@ -28,6 +28,9 @@ export const demoPhysical: PhysicalCheck[] = DAYS.map((d, i) => ({
   weight_kg: parseFloat((70.2 - i * 0.1 + (i % 3 === 0 ? 0.3 : 0)).toFixed(1)),
   resting_heart_rate: [54, 56, 52, 60, 62, 57, 54][i],
   body_fat_pct: parseFloat((12.8 - i * 0.05).toFixed(1)),
+  sleep_score: [78, 65, 82, 71, 55, 88, 74][i],
+  hrv: [52, 44, 58, 48, 38, 61, 50][i],
+  body_battery: [84, 70, 90, 76, 55, 92, 80][i],
   created_at: '',
 }))
 
@@ -64,7 +67,7 @@ export const demoAlerts: Alert[] = [
     acknowledged_by: null,
     acknowledged_at: null,
     created_at: '',
-    profiles: { id: ATHLETE_ID, role: 'athlete', full_name: '久野 選手', created_at: '', show_hoshoku: false, show_meal_compliance: false },
+    profiles: { id: ATHLETE_ID, role: 'athlete', full_name: '久野 選手', created_at: '', show_hoshoku: false, show_meal_compliance: false, show_garmin: false },
   },
 ]
 
@@ -76,6 +79,7 @@ export const demoAthleteList: AthleteWithStatus[] = [
     created_at: '',
     show_hoshoku: false,
     show_meal_compliance: false,
+    show_garmin: false,
     submitted_today: true,
     latest_alert: demoAlerts[0],
     recent_fatigue: demoSubjective.map(d => d.fatigue_after),

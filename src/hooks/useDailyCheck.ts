@@ -87,6 +87,10 @@ export function useDailyCheck(athleteId: string, date: string) {
         protein_dinner_meat: formData.meal.protein_dinner_meat ?? null,
         protein_dinner_bean: formData.meal.protein_dinner_bean ?? null,
         protein_dinner_egg: formData.meal.protein_dinner_egg ?? null,
+        meal_compliance_breakfast: formData.meal.meal_compliance_breakfast || null,
+        meal_compliance_lunch: formData.meal.meal_compliance_lunch || null,
+        meal_compliance_snack: formData.meal.meal_compliance_snack || null,
+        meal_compliance_dinner: formData.meal.meal_compliance_dinner || null,
         notes: formData.meal.notes || null,
         hoshoku: formData.meal.hoshoku || null,
       }

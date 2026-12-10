@@ -6,6 +6,7 @@ export interface Profile {
   full_name: string
   created_at: string
   show_hoshoku: boolean
+  show_meal_compliance: boolean
 }
 
 export interface SubjectiveCheck {
@@ -71,6 +72,10 @@ export interface MealLog {
   protein_dinner_meat: boolean | null
   protein_dinner_bean: boolean | null
   protein_dinner_egg: boolean | null
+  meal_compliance_breakfast: string | null
+  meal_compliance_lunch: string | null
+  meal_compliance_snack: string | null
+  meal_compliance_dinner: string | null
   notes: string | null
   hoshoku: string | null
   created_at: string
@@ -142,6 +147,10 @@ export interface DailyCheckFormData {
     protein_dinner_meat?: boolean
     protein_dinner_bean?: boolean
     protein_dinner_egg?: boolean
+    meal_compliance_breakfast?: 'skipped' | 'less' | 'as_planned' | 'more'
+    meal_compliance_lunch?: 'skipped' | 'less' | 'as_planned' | 'more'
+    meal_compliance_snack?: 'skipped' | 'less' | 'as_planned' | 'more'
+    meal_compliance_dinner?: 'skipped' | 'less' | 'as_planned' | 'more'
     notes?: string
     hoshoku?: string
   }

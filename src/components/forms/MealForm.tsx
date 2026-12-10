@@ -17,6 +17,7 @@ interface Props {
   showCarbSnack?: boolean
   showProteinSource?: boolean
   showHoshoku?: boolean
+  showMealCompliance?: boolean
 }
 
 const MEAL_COUNT_OPTIONS = [1, 2, 3, 4, 5, 6]
@@ -39,7 +40,7 @@ export function MealForm({
   defaultValues, onNext, onBack,
   showAppetite = true, showMealCount = true, showNutritionBalance = true, showWaterMl = true,
   showMushroomSeaweed = true, showCarbIntake = true, showCarbSnack = true, showProteinSource = true,
-  showHoshoku = false,
+  showHoshoku = false, showMealCompliance = false,
 }: Props) {
   const { control, register, setValue, watch, handleSubmit, formState: { errors } } = useForm<MealFormValues>({
     resolver: zodResolver(mealSchema),
@@ -73,6 +74,10 @@ export function MealForm({
   const proteinDinnerMeat = watch('protein_dinner_meat')
   const proteinDinnerBean = watch('protein_dinner_bean')
   const proteinDinnerEgg = watch('protein_dinner_egg')
+  const mealComplianceBreakfast = watch('meal_compliance_breakfast')
+  const mealComplianceLunch = watch('meal_compliance_lunch')
+  const mealComplianceSnack = watch('meal_compliance_snack')
+  const mealComplianceDinner = watch('meal_compliance_dinner')
 
   return (
     <form onSubmit={handleSubmit(onNext)} className="space-y-6">
@@ -338,6 +343,42 @@ export function MealForm({
           {...register('notes')}
         />
       </div>
+
+      {/* 食事遵守度 */}
+      {showMealCompliance && (
+        <div className="space-y-4">
+          <p className="text-sm font-semibold text-gray-700">食事遵守度（提案した食事との比較）</p>
+          {([
+            { field: 'meal_compliance_breakfast' as const, label: '朝食', value: mealComplianceBreakfast },
+            { field: 'meal_compliance_lunch' as const, label: '昼食', value: mealComplianceLunch },
+            { field: 'meal_compliance_snack' as const, label: '補食', value: mealComplianceSnack },
+            { field: 'meal_compliance_dinner' as const, label: '夕食', value: mealComplianceDinner },
+          ]).map(({ field, label, value }) => (
+            <div key={field}>
+              <p className="text-xs font-medium text-gray-500 mb-1.5">{label}</p>
+              <div className="flex gap-1.5">
+                {[
+                  { value: 'skipped', label: '食べなかった' },
+                  { value: 'less', label: '少なく食べた' },
+                  { value: 'as_planned', label: '通り食べた' },
+                  { value: 'more', label: '多く食べた' },
+                ].map(opt => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => setValue(field, opt.value as 'skipped' | 'less' | 'as_planned' | 'more')}
+                    className={`flex-1 py-2 rounded-lg text-xs font-bold transition-colors ${
+                      value === opt.value ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-600'
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
 
       {showHoshoku && (
         <div className="flex flex-col gap-1">

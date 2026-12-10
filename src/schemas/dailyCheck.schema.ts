@@ -43,6 +43,10 @@ export const mealSchema = z.object({
   protein_dinner_meat: z.boolean().optional(),
   protein_dinner_bean: z.boolean().optional(),
   protein_dinner_egg: z.boolean().optional(),
+  meal_compliance_breakfast: z.enum(['skipped', 'less', 'as_planned', 'more']).optional(),
+  meal_compliance_lunch: z.enum(['skipped', 'less', 'as_planned', 'more']).optional(),
+  meal_compliance_snack: z.enum(['skipped', 'less', 'as_planned', 'more']).optional(),
+  meal_compliance_dinner: z.enum(['skipped', 'less', 'as_planned', 'more']).optional(),
   notes: z.string().optional(),
   hoshoku: z.string().optional(),
 })

@@ -28,11 +28,9 @@ const WATER_OPTIONS = [
 ]
 
 const CARB_OPTIONS = [
-  { value: 1, label: '主食なし' },
-  { value: 2, label: '少なめ' },
-  { value: 3, label: '普通' },
-  { value: 4, label: '多め' },
-  { value: 5, label: 'かなり多い' },
+  { value: 1, label: '提案量より少ない' },
+  { value: 3, label: '通り' },
+  { value: 5, label: '提案量より多い' },
 ]
 
 export function MealForm({

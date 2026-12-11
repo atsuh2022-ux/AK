@@ -382,7 +382,7 @@ export function MealForm({
 
       {showHoshoku && (
         <div className="flex flex-col gap-1">
-          <label className="text-sm font-medium text-gray-700">補食（食べた場合は記入してください）</label>
+          <label className="text-sm font-medium text-gray-700">メモ（任意）</label>
           <textarea
             rows={2}
             placeholder="例: おにぎり1個、バナナ1本"

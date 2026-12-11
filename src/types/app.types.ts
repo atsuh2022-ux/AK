@@ -62,6 +62,7 @@ export interface MealLog {
   fish_dinner: boolean | null
   carb_breakfast: number | null
   carb_lunch: number | null
+  carb_snack: number | null
   carb_dinner: number | null
   mushroom_seaweed: boolean | null
   carb_snack_wagashi: boolean | null
@@ -141,6 +142,7 @@ export interface DailyCheckFormData {
     mushroom_seaweed?: boolean
     carb_breakfast?: number
     carb_lunch?: number
+    carb_snack?: number
     carb_dinner?: number
     carb_snack_wagashi?: boolean
     carb_snack_fruit?: boolean

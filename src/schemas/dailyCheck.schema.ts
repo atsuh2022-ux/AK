@@ -33,6 +33,7 @@ export const mealSchema = z.object({
   mushroom_seaweed: z.boolean().optional(),
   carb_breakfast: z.number().int().min(1).max(5).optional(),
   carb_lunch: z.number().int().min(1).max(5).optional(),
+  carb_snack: z.number().int().min(1).max(5).optional(),
   carb_dinner: z.number().int().min(1).max(5).optional(),
   carb_snack_wagashi: z.boolean().optional(),
   carb_snack_fruit: z.boolean().optional(),

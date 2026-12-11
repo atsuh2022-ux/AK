@@ -58,6 +58,7 @@ export function MealForm({
   const mushroomSeaweed = watch('mushroom_seaweed')
   const carbBreakfast = watch('carb_breakfast')
   const carbLunch = watch('carb_lunch')
+  const carbSnack = watch('carb_snack')
   const carbDinner = watch('carb_dinner')
   const carbSnackWagashi = watch('carb_snack_wagashi')
   const carbSnackFruit = watch('carb_snack_fruit')
@@ -222,6 +223,7 @@ export function MealForm({
           {([
             { field: 'carb_breakfast', label: '朝食', value: carbBreakfast },
             { field: 'carb_lunch', label: '昼食', value: carbLunch },
+            { field: 'carb_snack', label: '補食', value: carbSnack },
             { field: 'carb_dinner', label: '夕食', value: carbDinner },
           ] as const).map(({ field, label, value }) => (
             <div key={field}>

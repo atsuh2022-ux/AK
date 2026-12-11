@@ -77,6 +77,7 @@ export function useDailyCheck(athleteId: string, date: string) {
         mushroom_seaweed: formData.meal.mushroom_seaweed ?? null,
         carb_breakfast: formData.meal.carb_breakfast ?? null,
         carb_lunch: formData.meal.carb_lunch ?? null,
+        carb_snack: formData.meal.carb_snack ?? null,
         carb_dinner: formData.meal.carb_dinner ?? null,
         carb_snack_wagashi: formData.meal.carb_snack_wagashi ?? null,
         carb_snack_fruit: formData.meal.carb_snack_fruit ?? null,

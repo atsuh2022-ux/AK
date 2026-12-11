@@ -217,7 +217,10 @@ export function MealForm({
       {/* 糖質摂取量 */}
       {showCarbIntake && (
         <div className="space-y-4">
-          <p className="text-sm font-semibold text-gray-700">糖質摂取量（主食の量）</p>
+          <div>
+            <p className="text-sm font-semibold text-gray-700">糖質摂取量（主食の量）</p>
+            <p className="text-xs text-gray-500 mt-1">目安量（茶碗1杯=180g）：朝食 ごはん約1杯強＋バナナ／昼食 約1.5杯／補食 約1杯／夕食 約2杯</p>
+          </div>
           {([
             { field: 'carb_breakfast', label: '朝食', value: carbBreakfast },
             { field: 'carb_lunch', label: '昼食', value: carbLunch },

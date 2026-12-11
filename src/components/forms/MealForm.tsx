@@ -16,7 +16,6 @@ interface Props {
   showCarbIntake?: boolean
   showCarbSnack?: boolean
   showProteinSource?: boolean
-  showHoshoku?: boolean
   showMealCompliance?: boolean
 }
 
@@ -40,7 +39,7 @@ export function MealForm({
   defaultValues, onNext, onBack,
   showAppetite = true, showMealCount = true, showNutritionBalance = true, showWaterMl = true,
   showMushroomSeaweed = true, showCarbIntake = true, showCarbSnack = true, showProteinSource = true,
-  showHoshoku = false, showMealCompliance = false,
+  showMealCompliance = false,
 }: Props) {
   const { control, register, setValue, watch, handleSubmit, formState: { errors } } = useForm<MealFormValues>({
     resolver: zodResolver(mealSchema),
@@ -334,16 +333,6 @@ export function MealForm({
         </div>
       )}
 
-      <div className="flex flex-col gap-1">
-        <label className="text-sm font-medium text-gray-700">メモ（任意）</label>
-        <textarea
-          rows={2}
-          placeholder="食事内容・気になること など"
-          className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
-          {...register('notes')}
-        />
-      </div>
-
       {/* 食事遵守度 */}
       {showMealCompliance && (
         <div className="space-y-4">
@@ -377,17 +366,30 @@ export function MealForm({
               </div>
             </div>
           ))}
+          <p className="text-xs text-gray-500 leading-relaxed">「少なく食べた」「多く食べた」は食事計画の量から±20%を超えた場合に選択。それ以上外れた場合は「食べなかった」を選び、詳細はメモ欄へ。</p>
         </div>
       )}
 
-      {showHoshoku && (
+      {showMealCompliance && (
         <div className="flex flex-col gap-1">
           <label className="text-sm font-medium text-gray-700">メモ（任意）</label>
           <textarea
             rows={2}
-            placeholder="例: おにぎり1個、バナナ1本"
-            className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
-            {...register('hoshoku')}
+            placeholder="食事内容・気になること など"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+            {...register('notes')}
+          />
+        </div>
+      )}
+
+      {!showMealCompliance && (
+        <div className="flex flex-col gap-1">
+          <label className="text-sm font-medium text-gray-700">メモ（任意）</label>
+          <textarea
+            rows={2}
+            placeholder="食事内容・気になること など"
+            className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+            {...register('notes')}
           />
         </div>
       )}

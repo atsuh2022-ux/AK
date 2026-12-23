@@ -6,7 +6,14 @@ import type { AthleteSettings } from '@/hooks/useAthleteSettings'
 const TRAINING_LABEL = Object.fromEntries(TRAINING_TYPES.map(t => [t.value, t.label]))
 
 const CARB_LABELS: Record<number, string> = {
-  1: '主食なし', 2: '少なめ', 3: '普通', 4: '多め', 5: 'かなり多い',
+  1: '提案量より少ない', 3: '通り', 5: '提案量より多い',
+}
+
+const COMPLIANCE_LABELS: Record<string, string> = {
+  skipped: '食べられなかった',
+  less: '少なく食べた',
+  as_planned: '計画通り',
+  more: '多く食べた',
 }
 
 export async function exportAthleteExcel(
@@ -70,9 +77,10 @@ export async function exportAthleteExcel(
     ...(s?.show_water_ml !== false && { 水分摂取量_ml: d.water_ml }),
     ...(s?.show_mushroom_seaweed !== false && { きのこ海藻: d.mushroom_seaweed ? 'はい' : 'いいえ' }),
     ...(s?.show_carb_intake !== false && {
-      糖質_朝: CARB_LABELS[d.carb_breakfast] ?? d.carb_breakfast,
-      糖質_昼: CARB_LABELS[d.carb_lunch] ?? d.carb_lunch,
-      糖質_夕: CARB_LABELS[d.carb_dinner] ?? d.carb_dinner,
+      糖質_朝: CARB_LABELS[d.carb_breakfast] ?? d.carb_breakfast ?? '',
+      糖質_昼: CARB_LABELS[d.carb_lunch] ?? d.carb_lunch ?? '',
+      糖質_補食: CARB_LABELS[d.carb_snack] ?? d.carb_snack ?? '',
+      糖質_夕: CARB_LABELS[d.carb_dinner] ?? d.carb_dinner ?? '',
     }),
     ...(s?.show_carb_snack !== false && {
       補食_和菓子: d.carb_snack_wagashi ? '○' : '',
@@ -90,6 +98,10 @@ export async function exportAthleteExcel(
       夕タンパク質_豆: d.protein_dinner_bean ? '○' : '',
       夕タンパク質_卵: d.protein_dinner_egg ? '○' : '',
     }),
+    食事遵守度_朝: COMPLIANCE_LABELS[d.meal_compliance_breakfast] ?? d.meal_compliance_breakfast ?? '',
+    食事遵守度_昼: COMPLIANCE_LABELS[d.meal_compliance_lunch] ?? d.meal_compliance_lunch ?? '',
+    食事遵守度_補食: COMPLIANCE_LABELS[d.meal_compliance_snack] ?? d.meal_compliance_snack ?? '',
+    食事遵守度_夕: COMPLIANCE_LABELS[d.meal_compliance_dinner] ?? d.meal_compliance_dinner ?? '',
     メモ: d.notes ?? '',
   }))
   XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(mealRows), '食事')

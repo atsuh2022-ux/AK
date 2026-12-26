@@ -73,6 +73,9 @@ export function AthleteReportPage() {
   } | null>(null)
 
   const reportRef = useRef<HTMLDivElement>(null)
+  const [feedback, setFeedback] = useState('')
+  const [nextGoal, setNextGoal] = useState('')
+
   async function fetchData() {
     if (!id) return
     setLoading(true)
@@ -371,20 +374,26 @@ export function AthleteReportPage() {
 
         {/* フィードバック・提案欄 */}
         <div className="mb-6">
-          <div className="flex items-center justify-between border-b border-blue-200 pb-1 mb-3">
-            <h2 className="text-base font-bold text-blue-700">フィードバック・提案</h2>
-          </div>
-          <div className="border border-gray-300 rounded p-3 min-h-32 bg-white text-gray-300 text-sm">
-            （ここにコーチのコメントを記入）
-          </div>
+          <h2 className="text-base font-bold text-blue-700 border-b border-blue-200 pb-1 mb-3">フィードバック・提案</h2>
+          <textarea
+            value={feedback}
+            onChange={e => setFeedback(e.target.value)}
+            placeholder="ここにコーチのコメントを入力してください"
+            className="w-full border border-gray-300 rounded p-3 min-h-32 text-sm text-gray-800 resize-y focus:outline-none focus:border-blue-400 print:border-gray-300 print:resize-none"
+            rows={6}
+          />
         </div>
 
         {/* 次回の目標 */}
         <div className="mb-4">
           <h2 className="text-base font-bold text-blue-700 border-b border-blue-200 pb-1 mb-3">次の2週間の目標・確認事項</h2>
-          <div className="border border-gray-300 rounded p-3 min-h-20 bg-white text-gray-300 text-sm">
-            （ここにコーチのコメントを記入）
-          </div>
+          <textarea
+            value={nextGoal}
+            onChange={e => setNextGoal(e.target.value)}
+            placeholder="次の2週間の目標や確認事項を入力してください"
+            className="w-full border border-gray-300 rounded p-3 min-h-20 text-sm text-gray-800 resize-y focus:outline-none focus:border-blue-400 print:border-gray-300 print:resize-none"
+            rows={4}
+          />
         </div>
 
         <div className="text-xs text-gray-400 mt-6 print:mt-4">

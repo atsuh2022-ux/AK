@@ -1,11 +1,11 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import Anthropic from '@anthropic-ai/sdk'
+import { GoogleGenerativeAI } from '@google/generative-ai'
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' })
 
-  const apiKey = process.env.ANTHROPIC_API_KEY
-  if (!apiKey) return res.status(500).json({ error: 'ANTHROPIC_API_KEY not configured' })
+  const apiKey = process.env.GEMINI_API_KEY
+  if (!apiKey) return res.status(500).json({ error: 'GEMINI_API_KEY not configured' })
 
   const { athleteName, period, stats } = req.body as {
     athleteName: string
@@ -13,7 +13,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     stats: Record<string, unknown>
   }
 
-  const client = new Anthropic({ apiKey })
+  const genAI = new GoogleGenerativeAI(apiKey)
+  const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' })
 
   const prompt = `あなたはスポーツ栄養士・トレーナーです。以下のアスリートのコンディションデータを分析し、日本語で簡潔なフィードバックコメントを作成してください。
 
@@ -39,12 +40,7 @@ ${JSON.stringify(stats, null, 2)}
 
 数値への言及は具体的に行い、専門的すぎず選手本人が読んでも分かりやすい表現にしてください。`
 
-  const message = await client.messages.create({
-    model: 'claude-opus-4-5',
-    max_tokens: 1024,
-    messages: [{ role: 'user', content: prompt }],
-  })
-
-  const text = message.content[0].type === 'text' ? message.content[0].text : ''
+  const result = await model.generateContent(prompt)
+  const text = result.response.text()
   res.status(200).json({ feedback: text })
 }

@@ -75,6 +75,8 @@ export function AthleteReportPage() {
   const reportRef = useRef<HTMLDivElement>(null)
   const [feedback, setFeedback] = useState('')
   const [nextGoal, setNextGoal] = useState('')
+  const [aiLoading, setAiLoading] = useState(false)
+  const [aiError, setAiError] = useState('')
 
   async function fetchData() {
     if (!id) return
@@ -97,6 +99,48 @@ export function AthleteReportPage() {
   useEffect(() => { void fetchData() }, [id])
 
   function handlePrint() { window.print() }
+
+  async function generateAiFeedback() {
+    if (!data || !athlete) return
+    setAiLoading(true)
+    setAiError('')
+    try {
+      const stats = {
+        入力日数: { 主観: subj.length, 食事: meal.length, トレーニング: train.length },
+        コンディション平均: {
+          起床時コンディション: avgMorning,
+          ...(s.show_fatigue_before && { 練習前疲労度: avgFatigueBefore }),
+          ...(s.show_fatigue_after && { 練習後疲労度: avgFatigueAfter }),
+          ...(s.show_sleep && { 睡眠の質: avgSleepQ, 睡眠時間_時間: avgSleepH }),
+          ...(s.show_weight && { 体重_kg: avgWeight }),
+          ...(s.show_body_fat && { 体脂肪率_pct: avgBodyFat }),
+          平均RPE: avgRPE,
+          平均練習時間_分: avgDuration,
+        },
+        食事遵守度_日数: {
+          朝食: { 計画通り: countComp(compBreakfast, 'as_planned'), 少なく: countComp(compBreakfast, 'less'), 多く: countComp(compBreakfast, 'more'), 未摂取: countComp(compBreakfast, 'skipped') },
+          昼食: { 計画通り: countComp(compLunch, 'as_planned'), 少なく: countComp(compLunch, 'less'), 多く: countComp(compLunch, 'more'), 未摂取: countComp(compLunch, 'skipped') },
+          夕食: { 計画通り: countComp(compDinner, 'as_planned'), 少なく: countComp(compDinner, 'less'), 多く: countComp(compDinner, 'more'), 未摂取: countComp(compDinner, 'skipped') },
+        },
+        ...(s.show_carb_intake && {
+          糖質摂取_日数: { 朝食: carbBreakfast, 昼食: carbLunch, 補食: carbSnack, 夕食: carbDinner },
+        }),
+        トレーニング内訳: trainTypes,
+      }
+      const res = await fetch('/api/generate-feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ athleteName: athlete.full_name, period: `${from}〜${to}`, stats }),
+      })
+      if (!res.ok) throw new Error('API error')
+      const json = await res.json() as { feedback: string }
+      setFeedback(json.feedback)
+    } catch {
+      setAiError('生成に失敗しました。しばらく待ってから再試行してください。')
+    } finally {
+      setAiLoading(false)
+    }
+  }
 
   const s = settings
   const subj = data?.subj ?? []
@@ -374,11 +418,21 @@ export function AthleteReportPage() {
 
         {/* フィードバック・提案欄 */}
         <div className="mb-6">
-          <h2 className="text-base font-bold text-blue-700 border-b border-blue-200 pb-1 mb-3">フィードバック・提案</h2>
+          <div className="flex items-center justify-between border-b border-blue-200 pb-1 mb-3">
+            <h2 className="text-base font-bold text-blue-700">フィードバック・提案</h2>
+            <button
+              onClick={() => void generateAiFeedback()}
+              disabled={aiLoading || !data}
+              className="print:hidden text-xs bg-green-600 text-white px-3 py-1 rounded-full disabled:opacity-50 hover:bg-green-700 transition-colors"
+            >
+              {aiLoading ? '⏳ 生成中...' : '✨ AIでコメント生成'}
+            </button>
+          </div>
+          {aiError && <p className="text-red-500 text-sm mb-2 print:hidden">{aiError}</p>}
           <textarea
             value={feedback}
             onChange={e => setFeedback(e.target.value)}
-            placeholder="ここにコーチのコメントを入力してください"
+            placeholder="ここにコーチのコメントを入力、またはAIコメント生成ボタンを押してください"
             className="w-full border border-gray-300 rounded p-3 min-h-32 text-sm text-gray-800 resize-y focus:outline-none focus:border-blue-400 print:border-gray-300 print:resize-none"
             rows={6}
           />

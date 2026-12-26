@@ -11,6 +11,7 @@ import { DailyCheckPage } from '@/pages/athlete/DailyCheckPage'
 import { MyDashboardPage } from '@/pages/athlete/MyDashboardPage'
 import { CoachDashboardPage } from '@/pages/coach/CoachDashboardPage'
 import { AthleteDetailPage } from '@/pages/coach/AthleteDetailPage'
+import { AthleteReportPage } from '@/pages/coach/AthleteReportPage'
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
                 <Route path="/dashboard" element={<MyDashboardPage />} />
                 <Route path="/coach" element={<CoachDashboardPage />} />
                 <Route path="/coach/athlete/:id" element={<AthleteDetailPage />} />
+                <Route path="/coach/athlete/:id/report" element={<AthleteReportPage />} />
               </Route>
             </Route>
             <Route path="*" element={<Navigate to="/check" replace />} />

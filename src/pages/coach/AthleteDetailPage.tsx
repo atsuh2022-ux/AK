@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams, Link, useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { useTrends } from '@/hooks/useTrends'
 import { useAthleteList } from '@/hooks/useAthleteList'
@@ -26,6 +26,7 @@ export function AthleteDetailPage() {
   const athlete = athletes?.find(a => a.id === id)
 
   const { settings, updateSettings, isUpdating } = useAthleteSettings(id ?? '')
+  const navigate = useNavigate()
   const [logTab, setLogTab] = useState<'practice' | 'weight'>('practice')
 
   const defaultTo = toDateStr(new Date())
@@ -87,6 +88,9 @@ export function AthleteDetailPage() {
           </div>
           <Button onClick={() => void handleExport()} disabled={isExporting}>
             {isExporting ? 'ダウンロード中...' : '📥 Excelダウンロード'}
+          </Button>
+          <Button variant="secondary" onClick={() => navigate(`/coach/athlete/${id}/report`)}>
+            📋 評価レポート
           </Button>
         </div>
       </Card>
